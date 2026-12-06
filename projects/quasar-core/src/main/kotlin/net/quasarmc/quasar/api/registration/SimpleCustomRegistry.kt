@@ -16,7 +16,7 @@ open class SimpleCustomRegistry<TValue>(
      * The namespace to register hardcoded values into
      */
     val nativeNamespace: String
-) : CustomRegistry<TValue>(key), IReloadableCustomRegistry<TValue> {
+) : BareCustomRegistry<TValue>(key), IReloadableCustomRegistry<TValue> {
     private val loader = HardcodedCustomRegistryLoader<TValue>(key)
 
     override fun reset() {

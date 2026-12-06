@@ -1,7 +1,7 @@
 package net.quasarmc.quasar.api.registration.registries
 
 import net.quasarmc.quasar.api.keyOf
-import net.quasarmc.quasar.api.registration.CustomRegistry
+import net.quasarmc.quasar.api.registration.BareCustomRegistry
 import net.quasarmc.quasar.api.registration.CustomResourceKey
 import net.quasarmc.quasar.api.registration.ICustomRegistry
 
@@ -10,7 +10,7 @@ import net.quasarmc.quasar.api.registration.ICustomRegistry
  *
  * Do not register directly, handle the RegistryRegistrationEvent instead.
  */
-object CustomRegistryRegistry : CustomRegistry<ICustomRegistry<*>>(keyOf("quasar.api", "root")) {
+object CustomRegistryRegistry : BareCustomRegistry<ICustomRegistry<*>>(keyOf("quasar.api", "root")) {
     /**
      * Get the object specified by the given resource key
      *
