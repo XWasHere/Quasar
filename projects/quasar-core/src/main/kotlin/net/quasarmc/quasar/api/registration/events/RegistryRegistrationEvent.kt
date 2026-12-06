@@ -34,6 +34,6 @@ class RegistryRegistrationEvent(
      *         A value with the specified identifier has already been registered
      */
     fun register(value: ICustomRegistry<*>) {
-        CustomRegistryRegistry[value.key] = value;
+        CustomRegistryRegistry.register(value.key, value)
     }
 }

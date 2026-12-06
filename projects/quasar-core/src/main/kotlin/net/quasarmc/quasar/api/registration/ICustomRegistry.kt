@@ -19,8 +19,10 @@ interface ICustomRegistry<TValue> : Iterable<Pair<NamespacedKey, TValue>> {
      *
      * @throws net.quasarmc.quasar.api.registration.exceptions.KeyAlreadyRegisteredException
      *         A value with the specified key has already been registered.
+     * @throws IllegalStateException
+     *         The registry is frozen
      */
-    operator fun set(key: NamespacedKey, value: TValue);
+    fun register(key: NamespacedKey, value: TValue);
 
     /**
      * Register a new value.
@@ -34,7 +36,7 @@ interface ICustomRegistry<TValue> : Iterable<Pair<NamespacedKey, TValue>> {
      * @throws IllegalStateException
      *         The registry is frozen
      */
-    operator fun set(namespace: String, key: String, value: TValue) = set(NamespacedKey(namespace, key), value);
+    fun register(namespace: String, key: String, value: TValue) = register(NamespacedKey(namespace, key), value);
 
     /**
      * Get a value from the registry.

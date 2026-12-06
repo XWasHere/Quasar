@@ -20,7 +20,7 @@ open class BareCustomRegistry<TValue>(
      */
     protected var frozen = false;
 
-    override fun set(key: NamespacedKey, value: TValue) {
+    override fun register(key: NamespacedKey, value: TValue) {
         if (data.contains(key))
             throw KeyAlreadyRegisteredException("Attempted to register already registered key \"${key}\"");
 

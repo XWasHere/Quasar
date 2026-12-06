@@ -34,7 +34,7 @@ class HardcodedCustomRegistryLoader<TValue>(private val registry: NamespacedKey)
     private fun onRegister(ev: RegistrationEvent) {
         ev.registerBase<TValue>(registry) { registry ->
             for ((identifier, value) in plan) {
-                registry[identifier] = value.run();
+                registry.register(identifier, value.run())
             }
         }
     }
