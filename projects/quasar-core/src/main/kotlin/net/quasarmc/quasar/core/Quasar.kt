@@ -95,11 +95,11 @@ class QuasarPlugin(
             // TODO: This should be handled by the core addon.
             @EventHandler
             fun onRegisterRegistries(ev: RegistryRegistrationEvent) {
-                ev.register("quasar", "root", CustomRegistryRegistry);
-                ev.register("quasar", "addons", AddonRegistry)
-                ev.register("quasar", "items", CustomItemRegistry)
-                ev.register("quasar", "item_behavior_types", CustomItemBehaviorTypeRegistry)
-                ev.register("quasar", "web_handler", WebHandlerRegistry)
+                ev.register("quasar.api", "root", CustomRegistryRegistry);
+                ev.register("quasar.api", "addon", AddonRegistry)
+                ev.register("quasar.api", "item", CustomItemRegistry)
+                ev.register("quasar.api", "item_behavior_type", CustomItemBehaviorTypeRegistry)
+                ev.register("quasar.api", "web_handler", WebHandlerRegistry)
             }
         }, this)
 
