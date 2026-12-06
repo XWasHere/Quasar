@@ -7,6 +7,11 @@ import org.bukkit.NamespacedKey
  */
 interface ICustomRegistry<TValue> : Iterable<Pair<NamespacedKey, TValue>> {
     /**
+     * The key of this registry
+     */
+    val key: NamespacedKey
+
+    /**
      * Register a new value.
      *
      * @param key   The key to register the value as

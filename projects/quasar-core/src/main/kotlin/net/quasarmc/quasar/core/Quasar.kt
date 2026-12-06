@@ -94,11 +94,11 @@ class QuasarPlugin(
         server.pluginManager.registerEvents(object : Listener {
             @EventHandler
             fun onRegisterRegistries(ev: RegistryRegistrationEvent) {
-                ev.register("quasar.api", "root", CustomRegistryRegistry);
-                ev.register("quasar.api", "addon", AddonRegistry)
-                ev.register("quasar.api", "item_behavior_type", CustomItemBehaviorTypeRegistry)
-                ev.register("quasar.api", "item", CustomItemRegistry)
-                ev.register("quasar.api", "web_handler", WebHandlerRegistry)
+                ev.register(AddonRegistry)
+                ev.register(CustomItemBehaviorTypeRegistry)
+                ev.register(CustomItemRegistry)
+                ev.register(CustomRegistryRegistry);
+                ev.register(WebHandlerRegistry)
             }
         }, this)
 

@@ -22,7 +22,7 @@ import org.bukkit.inventory.ItemRarity
  * @see CustomItemRegistry - quasar api content / debug content
  */
 object CoreCustomItems {
-    val loader = HardcodedCustomRegistryLoader<CustomItem>(CustomItemRegistry.identifier);
+    val loader = HardcodedCustomRegistryLoader<CustomItem>(CustomItemRegistry);
 
     val VIRTUAL_SIN_FORGIVENESS = loader.register(keyOf("quasar.core", "virtual_sin_forgiveness")) {
         AdminEraseEntityItem.Builder(keyOf("quasar.core", "virtual_sin_forgiveness"), Material.POISONOUS_POTATO)

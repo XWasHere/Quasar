@@ -7,7 +7,9 @@ import org.bukkit.NamespacedKey
  * Bare minimum custom registry implementation, for use by the root registry.
  * Prefer SimpleCustomRegistry for normal registries.
  */
-open class CustomRegistry<TValue> : ICustomRegistry<TValue> {
+open class CustomRegistry<TValue>(
+    override val key: NamespacedKey
+) : ICustomRegistry<TValue> {
     /**
      * Registered values
      */

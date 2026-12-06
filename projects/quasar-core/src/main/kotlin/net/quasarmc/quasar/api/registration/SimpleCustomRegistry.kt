@@ -10,14 +10,14 @@ open class SimpleCustomRegistry<TValue>(
     /**
      * The identifier of the registry
      */
-    val identifier: NamespacedKey,
+    key: NamespacedKey,
 
     /**
      * The namespace to register hardcoded values into
      */
     val nativeNamespace: String
-) : CustomRegistry<TValue>(), IReloadableCustomRegistry<TValue> {
-    private val loader = HardcodedCustomRegistryLoader<TValue>(identifier)
+) : CustomRegistry<TValue>(key), IReloadableCustomRegistry<TValue> {
+    private val loader = HardcodedCustomRegistryLoader<TValue>(key)
 
     override fun reset() {
         this.data.clear()

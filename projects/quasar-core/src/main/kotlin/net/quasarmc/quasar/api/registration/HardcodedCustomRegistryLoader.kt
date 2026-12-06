@@ -4,12 +4,13 @@ import net.quasarmc.quasar.api.registration.events.RegistrationEvent
 import org.bukkit.NamespacedKey
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
-import java.util.Vector
 
 /**
  * Helper class that automatically loads hardcoded data into a registry on registry reloads.
  */
 class HardcodedCustomRegistryLoader<TValue>(private val registry: NamespacedKey) : Listener {
+    constructor(registry: ICustomRegistry<TValue>) : this(registry.key)
+
     /**
      * Data that will be loaded into the custom registry.
      */
