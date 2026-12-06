@@ -13,9 +13,17 @@ open class CustomRegistry<TValue> : ICustomRegistry<TValue> {
      */
     protected val data = HashMap<NamespacedKey, TValue>();
 
+    /**
+     * Is the registry no longer accepting new values?
+     */
+    protected var frozen = false;
+
     override fun set(key: NamespacedKey, value: TValue) {
         if (data.contains(key))
             throw KeyAlreadyRegisteredException("Attempted to register already registered key \"${key}\"");
+
+        if (frozen)
+            throw IllegalStateException("Attempted to register to a frozen registry")
 
         data[key] = value;
     }
@@ -26,10 +34,6 @@ open class CustomRegistry<TValue> : ICustomRegistry<TValue> {
 
     override fun getOrNull(key: NamespacedKey): TValue? {
         return data[key];
-    }
-
-    override fun removeAll() {
-        data.clear()
     }
 
     override fun contains(key: NamespacedKey): Boolean {
@@ -46,6 +50,10 @@ open class CustomRegistry<TValue> : ICustomRegistry<TValue> {
 
     override fun valueIterator(): Iterator<TValue> {
         return data.values.iterator()
+    }
+
+    override fun freeze() {
+        frozen = true
     }
 
     inner class CustomRegistryIteratorLow : Iterator<Pair<NamespacedKey, TValue>> {

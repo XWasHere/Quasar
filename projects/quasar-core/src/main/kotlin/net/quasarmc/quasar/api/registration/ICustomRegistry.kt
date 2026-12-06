@@ -26,6 +26,8 @@ interface ICustomRegistry<TValue> : Iterable<Pair<NamespacedKey, TValue>> {
      *
      * @throws net.quasarmc.quasar.api.registration.exceptions.KeyAlreadyRegisteredException
      *         A value with the specified key has already been registered.
+     * @throws IllegalStateException
+     *         The registry is frozen
      */
     operator fun set(namespace: String, key: String, value: TValue) = set(NamespacedKey(namespace, key), value);
 
@@ -64,13 +66,6 @@ interface ICustomRegistry<TValue> : Iterable<Pair<NamespacedKey, TValue>> {
     fun getOrNull(namespace: String, key: String): TValue? = getOrNull(NamespacedKey(namespace, key));
 
     /**
-     * Remove all registered values from the registry.
-     *
-     * Do not call this outside of [RegistrationManager].
-     */
-    fun removeAll();
-
-    /**
      * Check if the registry contains a value with the specified key
      *
      * @param key The key to check for
@@ -86,4 +81,10 @@ interface ICustomRegistry<TValue> : Iterable<Pair<NamespacedKey, TValue>> {
      * Iterate over the values in the registry
      */
     fun valueIterator(): Iterator<TValue>
+
+    /**
+     * Freeze the registry, preventing any further modifications to it.
+     * Only to be called from [RegistrationManager]
+     */
+    fun freeze()
 }

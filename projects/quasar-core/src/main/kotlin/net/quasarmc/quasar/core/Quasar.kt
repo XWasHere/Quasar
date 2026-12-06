@@ -92,13 +92,12 @@ class QuasarPlugin(
         server.pluginManager.registerEvents(ServerListPingManager, this)
         server.pluginManager.registerEvents(WebManager, this)
         server.pluginManager.registerEvents(object : Listener {
-            // TODO: This should be handled by the core addon.
             @EventHandler
             fun onRegisterRegistries(ev: RegistryRegistrationEvent) {
                 ev.register("quasar.api", "root", CustomRegistryRegistry);
                 ev.register("quasar.api", "addon", AddonRegistry)
-                ev.register("quasar.api", "item", CustomItemRegistry)
                 ev.register("quasar.api", "item_behavior_type", CustomItemBehaviorTypeRegistry)
+                ev.register("quasar.api", "item", CustomItemRegistry)
                 ev.register("quasar.api", "web_handler", WebHandlerRegistry)
             }
         }, this)
@@ -165,7 +164,7 @@ class QuasarPlugin(
      * The method gets called from [AddonManager.onPluginEnable]
      */
     internal fun finalizeAPIStartup() {
-        RegistrationManager.reload()
+        RegistrationManager.reload(true)
 
         // TODO: Make this an event???
         // This control flow is shit.

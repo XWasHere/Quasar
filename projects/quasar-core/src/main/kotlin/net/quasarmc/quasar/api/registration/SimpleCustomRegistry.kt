@@ -19,6 +19,11 @@ open class SimpleCustomRegistry<TValue>(
 ) : CustomRegistry<TValue>(), IReloadableCustomRegistry<TValue> {
     private val loader = HardcodedCustomRegistryLoader<TValue>(identifier)
 
+    override fun reset() {
+        this.data.clear()
+        this.frozen = false
+    }
+
     /**
      * Subscribe to required bukkit events.
      *
