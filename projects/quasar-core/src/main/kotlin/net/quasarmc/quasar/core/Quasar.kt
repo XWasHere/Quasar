@@ -96,7 +96,7 @@ class QuasarPlugin(
             fun onRegisterRegistries(ev: RegistryRegistrationEvent) {
                 ev.register(AddonRegistry)
                 ev.register(CustomItemBehaviorTypeRegistry)
-                ev.register(CustomItemRegistry)
+                ev.register(CustomItemRegistry, follows = setOf(CustomItemBehaviorTypeRegistry))
                 ev.register(CustomRegistryRegistry);
                 ev.register(WebHandlerRegistry)
             }

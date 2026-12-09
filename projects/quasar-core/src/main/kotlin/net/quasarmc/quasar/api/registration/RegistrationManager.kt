@@ -39,15 +39,17 @@ object RegistrationManager {
 
         // load new registries
         RegistryRegistrationEvent(init).callEvent()
+        CustomRegistryRegistry.freeze()
 
         // load registry data
-        for ((_, registry) in CustomRegistryRegistry)
+        for ((_, registry) in CustomRegistryRegistry.orderedIterator())
             if ((init || registry is IReloadableCustomRegistry) &&
                 registry != CustomRegistryRegistry)
                 RegistrationEvent(registry).callEvent()
 
-        for ((_, registry) in CustomRegistryRegistry)
-            if (init || registry is IReloadableCustomRegistry)
+        for ((_, registry) in CustomRegistryRegistry.orderedIterator())
+            if ((init || registry is IReloadableCustomRegistry) &&
+                registry != CustomRegistryRegistry)
                 registry.freeze()
 
         // registration done

@@ -33,7 +33,9 @@ class RegistryRegistrationEvent(
      * @throws net.quasarmc.quasar.api.registration.exceptions.KeyAlreadyRegisteredException
      *         A value with the specified identifier has already been registered
      */
-    fun register(value: ICustomRegistry<*>) {
-        CustomRegistryRegistry.register(value.key, value)
-    }
+    fun register(value: ICustomRegistry<*>)
+        = CustomRegistryRegistry.register(value)
+
+    fun register(value: ICustomRegistry<*>, precedes: Set<ICustomRegistry<*>> = setOf(), follows: Set<ICustomRegistry<*>> = setOf())
+        = CustomRegistryRegistry.register(value, precedes, follows)
 }
