@@ -28,7 +28,7 @@ object RegistrationManager {
         if (!init) {
             for ((key, registry) in CustomRegistryRegistry) {
                 if (registry !is IReloadableCustomRegistry ||
-                    registry == CustomRegistryRegistry)
+                    registry is IManagedRegistry)
                     continue
 
                 registry.reset()
@@ -44,12 +44,12 @@ object RegistrationManager {
         // load registry data
         for ((_, registry) in CustomRegistryRegistry.orderedIterator())
             if ((init || registry is IReloadableCustomRegistry) &&
-                registry != CustomRegistryRegistry)
+                registry !is IManagedRegistry)
                 RegistrationEvent(registry).callEvent()
 
         for ((_, registry) in CustomRegistryRegistry.orderedIterator())
             if ((init || registry is IReloadableCustomRegistry) &&
-                registry != CustomRegistryRegistry)
+                registry !is IManagedRegistry)
                 registry.freeze()
 
         // registration done
