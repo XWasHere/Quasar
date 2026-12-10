@@ -115,9 +115,8 @@ object CustomRegistryRegistry : BareCustomRegistry<ICustomRegistry<*>>(
                 return
 
             path.addLast(node)
-            for (next in node.prev) {
+            for (next in node.prev)
                 walkFrom(next, path)
-            }
             path.removeLast()
             checked.add(node)
             sorted.add(node)
