@@ -24,6 +24,10 @@ import org.bukkit.inventory.ItemRarity
 object CoreCustomItems {
     val loader = HardcodedCustomRegistryLoader<CustomItem>(CustomItemRegistry);
 
+    val TAG_ADMIN_ITEMS = loader.appendTag(keyOf("quasar.core", "admin_items")) { listOf(
+        VIRTUAL_SIN_FORGIVENESS.key.identifier, ENTITY_ERASER.key.identifier, ADMIN_PLANT_MANIPULATOR.key.identifier
+    ) }
+
     val VIRTUAL_SIN_FORGIVENESS = loader.register(keyOf("quasar.core", "virtual_sin_forgiveness")) {
         AdminEraseEntityItem.Builder(keyOf("quasar.core", "virtual_sin_forgiveness"), Material.POISONOUS_POTATO)
             .deleteInventory(false)

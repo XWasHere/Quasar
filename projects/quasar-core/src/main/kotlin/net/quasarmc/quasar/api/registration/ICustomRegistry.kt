@@ -80,6 +80,82 @@ interface ICustomRegistry<TValue> : Iterable<Pair<NamespacedKey, TValue>> {
     fun contains(key: NamespacedKey): Boolean
 
     /**
+     * Add a single value to the key.
+     *
+     * @param tag The tag to modify
+     * @param key The key to add
+     *
+     * @throws IllegalStateException The registry is frozen
+     */
+    fun appendTag(tag: NamespacedKey, key: NamespacedKey)
+
+    /**
+     * Add multiple values to the key.
+     *
+     * @param tag The tag to modify
+     * @param key The key to add
+     *
+     * @throws IllegalStateException The registry is frozen
+     */
+    fun appendTag(tag: NamespacedKey, keys: Iterable<NamespacedKey>)
+        = keys.forEach { appendTag(tag, it) }
+
+    /**
+     * Replace all values in a tag.
+     * MUST not replace the tag member container itself in order to avoid breaking tag pointers.
+     *
+     * @param tag  The tag to replace
+     * @param keys The new tag values
+     *
+     * @throws IllegalStateException The registry is frozen
+     */
+    fun replaceTag(tag: NamespacedKey, keys: Iterable<NamespacedKey>)
+
+    /**
+     * Get the items in a tag or throw an error.
+     *
+     * @param key The tag to return
+     *
+     * @throws NoSuchElementException The tag does not exist
+     */
+    fun getTagFlat(key: NamespacedKey): Collection<NamespacedKey>
+        = getTagFlatOrNull(key) ?: throw NoSuchElementException("The tag '$key' does not exist.")
+
+    /**
+     * Get the items in a tag or return null.
+     *
+     * @param key The tag to return
+     */
+    fun getTagFlatOrNull(key: NamespacedKey): Collection<NamespacedKey>?
+
+    /**
+     * Check if a key is in a tag
+     *
+     * @param tag The tag to check against
+     * @param key The key to check for
+     */
+    fun checkTag(tag: NamespacedKey, key: NamespacedKey): Boolean
+        = key in getTagFlat(tag)
+
+    /**
+     * Check if a resourcekey is in a tag
+     *
+     * @param tag The tag to check against
+     * @param key The resourcekey to check for
+     */
+    fun checkTag(tag: NamespacedKey, key: CustomResourceKey<TValue>): Boolean
+        = key.registry == this.key && checkTag(tag, key.identifier)
+
+    /**
+     * Check if an object is in a tag
+     *
+     * @param tag The tag to check against
+     * @param key The object to check for
+     */
+    fun checkTag(tag: NamespacedKey, item: CustomResourcePointer<TValue>): Boolean
+        = checkTag(tag, item.key)
+
+    /**
      * Iterate over the keys in the registry
      */
     fun keyIterator(): Iterator<NamespacedKey>
@@ -88,6 +164,11 @@ interface ICustomRegistry<TValue> : Iterable<Pair<NamespacedKey, TValue>> {
      * Iterate over the values in the registry
      */
     fun valueIterator(): Iterator<TValue>
+
+    /**
+     * Iterate over the tags in the registry
+     */
+    fun tagIterator(): Iterator<Pair<NamespacedKey, Collection<NamespacedKey>>>
 
     /**
      * Freeze the registry, preventing any further modifications to it.

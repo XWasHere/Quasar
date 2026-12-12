@@ -21,6 +21,7 @@ open class SimpleCustomRegistry<TValue>(
 
     override fun reset() {
         this.data.clear()
+        this.tags.clear()
         this.frozen = false
     }
 

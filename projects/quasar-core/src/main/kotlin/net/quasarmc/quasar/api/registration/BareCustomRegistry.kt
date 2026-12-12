@@ -16,6 +16,11 @@ open class BareCustomRegistry<TValue>(
     protected val data = HashMap<NamespacedKey, TValue>();
 
     /**
+     * Tags
+     */
+    protected val tags = HashMap<NamespacedKey, MutableCollection<NamespacedKey>>()
+
+    /**
      * Is the registry no longer accepting new values?
      */
     protected var frozen = false;
@@ -38,12 +43,54 @@ open class BareCustomRegistry<TValue>(
         return data[key];
     }
 
+    override fun appendTag(tag: NamespacedKey, key: NamespacedKey) {
+        if (frozen)
+            throw IllegalStateException("Attempted to register to a frozen registry")
+
+        if (tag !in tags) {
+            tags[tag] = hashSetOf(key)
+        } else {
+            tags[tag]!!.add(key)
+        }
+    }
+
+    override fun appendTag(tag: NamespacedKey, keys: Iterable<NamespacedKey>) {
+        if (frozen)
+            throw IllegalStateException("Attempted to register to a frozen registry")
+
+        if (tag !in tags) {
+            tags[tag] = keys.toHashSet()
+        } else {
+            tags[tag]!!.addAll(keys)
+        }
+    }
+
+    override fun replaceTag(tag: NamespacedKey, keys: Iterable<NamespacedKey>) {
+        if (frozen)
+            throw IllegalStateException("Attempted to register to a frozen registry")
+
+        if (tag !in tags) {
+            tags[tag] = keys.toHashSet()
+        } else {
+            tags[tag]!!.clear()
+            tags[tag]!!.addAll(keys)
+        }
+    }
+
+    override fun getTagFlatOrNull(key: NamespacedKey): Collection<NamespacedKey>? {
+        return tags[key]
+    }
+
+    override fun checkTag(tag: NamespacedKey, key: NamespacedKey): Boolean {
+        return key in (tags[tag] ?: return false)
+    }
+
     override fun contains(key: NamespacedKey): Boolean {
         return data.contains(key)
     }
 
     override fun iterator(): Iterator<Pair<NamespacedKey, TValue>> {
-        return CustomRegistryIteratorLow();
+        return CustomRegistryIteratorLow(this.data.iterator());
     }
 
     override fun keyIterator(): Iterator<NamespacedKey> {
@@ -54,14 +101,16 @@ open class BareCustomRegistry<TValue>(
         return data.values.iterator()
     }
 
+    override fun tagIterator(): Iterator<Pair<NamespacedKey, Collection<NamespacedKey>>> {
+        return CustomRegistryIteratorLow(this.tags.iterator())
+    }
+
     override fun freeze() {
         frozen = true
     }
 
-    inner class CustomRegistryIteratorLow : Iterator<Pair<NamespacedKey, TValue>> {
-        val iterator = data.iterator()
-
-        override fun next(): Pair<NamespacedKey, TValue> = iterator.next().toPair()
+    private class CustomRegistryIteratorLow<TIterates>(val iterator: Iterator<Map.Entry<NamespacedKey, TIterates>>) : Iterator<Pair<NamespacedKey, TIterates>> {
+        override fun next(): Pair<NamespacedKey, TIterates> = iterator.next().toPair()
         override fun hasNext(): Boolean = iterator.hasNext()
     }
 }
