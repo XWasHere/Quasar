@@ -1,0 +1,41 @@
+[
+    {
+        "file":    "black_glazed_terracotta.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "chain.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "granite_slab.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "granite_slab_top.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "lime_glazed_terracotta.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [
+            { "name": "windowshi10" },
+            { "name": "Brillanix", "comment": "Tweaked culling", "link": "https://github.com/BrAlMeSoMc" }
+        ],
+        "sources": []
+    },
+    {
+        "file":    "purple_glazed_terracotta.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    }
+]

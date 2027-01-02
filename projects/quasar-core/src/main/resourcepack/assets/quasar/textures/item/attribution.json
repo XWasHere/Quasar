@@ -1,0 +1,95 @@
+[
+    {
+        "file":    "beam.png",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "crowbar.png",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "dmdi.png",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "door_1.png",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "empty_cell.png",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "fuel_cell.png",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "hamburger.png",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "keycard.png",
+        "license": "CC-BY-SA-4.0",
+        "authors": [
+            { "name": "windowshi10" },
+            { "name": "XWASHERE", "comment": "Converted to PNG", "link": "https://xutils.org" }
+        ],
+        "sources": []
+    },
+    {
+        "file":    "lever-1.png",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "nffcr_p_1.png",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "oxygen.png",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "plasma_katana.png",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "plasma_katana_handle.png",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "stew.png",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "tardis.png",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    }
+]

@@ -1,0 +1,32 @@
+[
+    {
+        "file":    "bamboo_hanging_sign.png",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "bamboo_sign.png",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "XWASHERE", "link": "https://xutils.org/" } ],
+        "sources": []
+    },
+    {
+        "file":    "bamboo_trapdoor.png",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "green_glazed_terracotta.png",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "yellow_glazed_terracotta.png",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    }
+]

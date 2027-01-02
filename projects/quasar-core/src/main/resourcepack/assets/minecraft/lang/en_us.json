@@ -1,0 +1,13 @@
+{
+    "death.attack.quasarGravField": "%1$s was shredded by an unstable gravitational field",
+    "death.attack.quasarGravField.player": "%1$s was thrown into a unstable gravitational field by %1$s",
+    "death.attack.quasarHighPowerLaser": "%1$s walked into a high power laser",
+    "death.attack.quasarHighPowerLaser.player": "%1$s was thrown into a high power laser by %1$s",
+    "block.minecraft.black_glazed_terracotta": "M.M.S.A. Server Module",
+    "block.minecraft.yellow_glazed_terracotta": "Copper Plating",
+    "block.minecraft.purple_glazed_terracotta": "Copper Coil",
+    "block.minecraft.green_glazed_terracotta": "Priority Junction",
+    "block.minecraft.granite_slab": "Copper Junction",
+    "block.minecraft.chain": "Copper Wire",
+    "block.minecraft.lime_glazed_terracotta": "Vertical Quartz Stairs"
+}

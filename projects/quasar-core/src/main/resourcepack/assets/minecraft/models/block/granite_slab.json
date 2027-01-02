@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "quasar:block/copper_junction",
+    "side": "quasar:block/copper_junction",
+    "top": "quasar:block/copper_junction"
+  }
+}

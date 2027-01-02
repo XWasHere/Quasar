@@ -1,0 +1,17 @@
+{
+    "providers": [
+        {
+            "meta": "0x40-0x7F - 64 slots",
+            "type": "bitmap",
+            "ascent": 7,
+            "chars":  [
+                "\u0040\u0041\u0042\u0043",
+                "\u0048\u0049\u004A\u004B",
+                "\u0050\u0051\u0052\u0053",
+                "\u0058\u0059\u005A\u005B"
+            ],
+            "file": "quasar:font/ui/ooc_job_icons.png",
+            "height": 8
+        }
+    ]
+}

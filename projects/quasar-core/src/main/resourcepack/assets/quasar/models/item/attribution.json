@@ -1,0 +1,119 @@
+[
+    {
+        "file":    "beam.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "crowbar.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "dmdi.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "door_1.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "empty_cell.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "fuel_cell.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "hamburger.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "hydraulics.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "keycard.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [
+            { "name": "windowshi10" },
+            { "name": "XWASHERE", "link": "https://xutils.org", "comment": "Fixed item namespace" }
+        ],
+        "sources": []
+    },
+    {
+        "file":    "lever-1.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "nffcr.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "nffcr_p_full.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "nffcr_p_left.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "nffcr_p_middle.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "nffcr_p_right.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "oxygen_canister.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "plasma_katana.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "stew.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    },
+    {
+        "file":    "tardis.json",
+        "license": "CC-BY-SA-4.0",
+        "authors": [ { "name": "windowshi10" } ],
+        "sources": []
+    }
+]

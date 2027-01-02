@@ -1,0 +1,12 @@
+{
+    "parent": "minecraft:block/cube",
+    "textures": {
+        "east": "quasar:block/copper_coil",
+        "west": "quasar:block/copper_coil",
+        "south": "quasar:block/copper_coil",
+        "north": "quasar:block/copper_coil",
+        "up": "quasar:block/copper_coil",
+        "down": "quasar:block/copper_coil",
+        "particle": "quasar:block/copper_coil"
+    }
+}

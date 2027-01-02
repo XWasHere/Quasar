@@ -1,0 +1,12 @@
+{
+    "parent": "minecraft:block/cube",
+    "textures": {
+        "east": "quasar:block/mainframeside",
+        "west": "quasar:block/mainframeside",
+        "south": "quasar:block/mainframefront",
+        "north": "quasar:block/mainframeside",
+        "up": "quasar:block/mainframetop",
+        "down": "quasar:block/mainframetop",
+        "particle": "quasar:block/mainframeside"
+    }
+}
